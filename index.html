@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Gửi Người Anh Yêu ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #26122c 0%, #0d0614 100%);
+      font-family: 'Quicksand', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      position: relative;
+      user-select: none;
+    }
+
+    #hearts-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .bg-heart {
+      position: absolute;
+      bottom: -40px;
+      animation: floatUp linear forwards;
+      filter: drop-shadow(0 0 8px rgba(255, 105, 180, 0.75));
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.5) rotate(0deg);
+        opacity: 0;
+      }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.85; }
+      100% {
+        transform: translateY(-110vh) translateX(var(--drift)) scale(1.2) rotate(var(--rotate));
+        opacity: 0;
+      }
+    }
+
+    .stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 420px;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .hint-text {
+      position: absolute;
+      bottom: 12%;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      color: #ffc2d1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      animation: pulseHint 1.8s infinite ease-in-out;
+      transition: opacity 0.4s ease;
+    }
+
+    .hint-arrow {
+      font-size: 20px;
+      animation: swipeUpAnim 1.5s infinite ease-in-out;
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes swipeUpAnim {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 310px;
+      height: 210px;
+      cursor: pointer;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: #c9184a;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 25px rgba(255, 77, 109, 0.3);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 115px;
+      background: #ff4d6d;
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top;
+      transition: transform 0.65s ease-in-out, z-index 0.2s;
+      z-index: 4;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+    }
+
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-front::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #ff758f;
+      clip-path: polygon(0 0, 50% 55%, 0 100%);
+      border-bottom-left-radius: 12px;
+    }
+
+    .envelope-front::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #ff5c7c;
+      clip-path: polygon(100% 0, 50% 55%, 100% 100%);
+      border-bottom-right-radius: 12px;
+    }
+
+    .envelope-bottom {
+      position: absolute;
+      inset: 0;
+      background: #ff8fa3;
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      border-bottom-left-radius: 12px;
+      border-bottom-right-radius: 12px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 92px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 46px;
+      height: 46px;
+      background: #fff0f3;
+      border-radius: 50%;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: #c9184a;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .letter {
+      position: absolute;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
+      width: 285px;
+      height: 185px;
+      background: #fff9fb;
+      color: #3d1e29;
+      border-radius: 12px;
+      padding: 22px 20px;
+      z-index: 2;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .envelope-wrapper.open {
+      transform: translateY(150px);
+    }
+
+    .envelope-wrapper.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-wrapper.open .wax-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.5);
+    }
+
+    .envelope-wrapper.open .letter {
+      bottom: 110px;
+      width: 340px;
+      max-width: 92vw;
+      height: auto;
+      min-height: 430px;
+      z-index: 6;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), 0 0 30px rgba(255, 117, 143, 0.4);
+    }
+
+    .envelope-wrapper.open + .hint-text {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .letter-header {
+      font-family: 'Dancing Script', cursive;
+      font-size: 28px;
+      color: #c9184a;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .letter-body {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #4a2532;
+      text-align: justify;
+      margin-bottom: 16px;
+      min-height: 110px;
+    }
+
+    .typing-cursor::after {
+      content: '|';
+      display: inline-block;
+      margin-left: 2px;
+      color: #c9184a;
+      font-weight: 700;
+      animation: blinkCursor 0.75s infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .timer-box {
+      background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 100%);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+      border: 1px solid #ff8fa3;
+    }
+
+    .timer-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #a4133c;
+      margin-bottom: 8px;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .time-unit {
+      background: #fff;
+      border-radius: 8px;
+      padding: 6px 2px;
+      box-shadow: 0 2px 6px rgba(201, 24, 74, 0.12);
+    }
+
+    .time-val {
+      display: block;
+      font-size: 18px;
+      font-weight: 700;
+      color: #c9184a;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-label {
+      font-size: 11px;
+      color: #800f2f;
+      font-weight: 600;
+    }
+
+    .letter-footer {
+      margin-top: 12px;
+      text-align: right;
+      font-family: 'Dancing Script', cursive;
+      font-size: 21px;
+      color: #c9184a;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: none;
+      border: none;
+      font-size: 18px;
+      color: #ff758f;
+      cursor: pointer;
+      display: none;
+    }
+
+    .envelope-wrapper.open .close-btn {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="hearts-container"></div>
+
+  <div class="stage">
+    <div class="envelope-wrapper" id="envelope">
+      <div class="envelope-back"></div>
+      <div class="envelope-flap"></div>
+
+      <div class="letter" id="letter">
+        <button class="close-btn" id="closeBtn" title="Gấp thư lại">✕</button>
+        <div>
+          <div class="letter-header">Gửi người anh yêu ❤️</div>
+          <div class="letter-body typing-cursor" id="letterText"></div>
+        </div>
+
+        <div class="timer-box">
+          <div class="timer-title">Bên nhau từ 13/10 đến nay</div>
+          <div class="timer-grid">
+            <div class="time-unit">
+              <span class="time-val" id="days">0</span>
+              <span class="time-label">Ngày</span>
+            </div>
+            <div class="time-unit">
+              <span class="time-val" id="hours">00</span>
+              <span class="time-label">Giờ</span>
+            </div>
+            <div class="time-unit">
+              <span class="time-val" id="minutes">00</span>
+              <span class="time-label">Phút</span>
+            </div>
+            <div class="time-unit">
+              <span class="time-val" id="seconds">00</span>
+              <span class="time-label">Giây</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="letter-footer">Yêu em mãi mãi ♥</div>
+      </div>
+
+      <div class="envelope-front"></div>
+      <div class="envelope-bottom"></div>
+      <div class="wax-seal">❤</div>
+    </div>
+
+    <div class="hint-text">
+      <span class="hint-arrow">↑</span>
+      <span>Vuốt lên hoặc chạm để mở thư</span>
+    </div>
+  </div>
+
+  <script>
+    const LOVE_MESSAGE = "Từ khoảnh khắc mình bắt đầu bên nhau vào ngày 13/10, mỗi ngày trôi qua với anh đều trở nên ý nghĩa và ấm áp hơn bao giờ hết. Cảm ơn em đã luôn ở đây, cùng anh đi qua những ngày bình yên lẫn giông gió. Dù thời gian có trôi bao lâu đi nữa, tình cảm anh dành cho em vẫn luôn vẹn nguyên như phút ban đầu.";
+    const TYPING_SPEED = 38;
+
+    const letterTextEl = document.getElementById('letterText');
+    let typingTimer = null;
+    let charIndex = 0;
+
+    function startTyping() {
+      clearTimeout(typingTimer);
+      letterTextEl.textContent = '';
+      letterTextEl.classList.add('typing-cursor');
+      charIndex = 0;
+
+      function typeNextChar() {
+        if (charIndex < LOVE_MESSAGE.length) {
+          letterTextEl.textContent += LOVE_MESSAGE.charAt(charIndex);
+          charIndex++;
+
+          const currentChar = LOVE_MESSAGE.charAt(charIndex - 1);
+          const delay = (currentChar === '.' || currentChar === '!') ? 220 : (currentChar === ',' ? 110 : TYPING_SPEED);
+          typingTimer = setTimeout(typeNextChar, delay);
+        } else {
+          letterTextEl.classList.remove('typing-cursor');
+        }
+      }
+
+      typingTimer = setTimeout(typeNextChar, 450);
+    }
+
+    function resetTyping() {
+      clearTimeout(typingTimer);
+      letterTextEl.textContent = '';
+      charIndex = 0;
+    }
+
+    const START_DATE = new Date('2025-10-13T00:00:00');
+
+    function updateLoveTimer() {
+      const now = new Date();
+      const diff = now - START_DATE;
+
+      if (diff >= 0) {
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / 1000 / 60) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        document.getElementById('days').textContent = days;
+        document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+        document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+      }
+    }
+
+    setInterval(updateLoveTimer, 1000);
+    updateLoveTimer();
+
+    const envelope = document.getElementById('envelope');
+    const closeBtn = document.getElementById('closeBtn');
+    let touchStartY = 0;
+
+    function openEnvelope() {
+      if (!envelope.classList.contains('open')) {
+        envelope.classList.add('open');
+        startTyping();
+      }
+    }
+
+    function closeEnvelope() {
+      if (envelope.classList.contains('open')) {
+        envelope.classList.remove('open');
+        resetTyping();
+      }
+    }
+
+    envelope.addEventListener('click', (e) => {
+      if (e.target !== closeBtn) {
+        openEnvelope();
+      }
+    });
+
+    closeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeEnvelope();
+    });
+
+    envelope.addEventListener('touchstart', (e) => {
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    envelope.addEventListener('touchend', (e) => {
+      const touchEndY = e.changedTouches[0].clientY;
+      if (touchStartY - touchEndY > 30) {
+        openEnvelope();
+      }
+      if (touchEndY - touchStartY > 40) {
+        closeEnvelope();
+      }
+    }, { passive: true });
+
+    const heartsContainer = document.getElementById('hearts-container');
+    const colors = ['#ff4d6d', '#ff758f', '#ffb3c1', '#ffd166', '#ffffff'];
+
+    function createBgHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('bg-heart');
+      heart.innerHTML = '❤';
+
+      const size = Math.random() * 18 + 10;
+      const left = Math.random() * 100;
+      const duration = Math.random() * 4 + 4;
+      const drift = (Math.random() - 0.5) * 140 + 'px';
+      const rotate = (Math.random() - 0.5) * 90 + 'deg';
+      const color = colors[Math.floor(Math.random() * colors.length)];
+
+      heart.style.left = left + 'vw';
+      heart.style.fontSize = size + 'px';
+      heart.style.color = color;
+      heart.style.animationDuration = duration + 's';
+      heart.style.setProperty('--drift', drift);
+      heart.style.setProperty('--rotate', rotate);
+
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, duration * 1000);
+    }
+
+    setInterval(createBgHeart, 220);
+  </script>
+</body>
+</html>
